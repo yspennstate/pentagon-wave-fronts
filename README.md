@@ -1,6 +1,10 @@
 # Wave fronts from the center of the regular pentagon become dense
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25091275.svg)](https://doi.org/10.5281/zenodo.25091275)
+
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25091275
 
 Light is emitted at time zero from the center of a regular pentagon with mirror walls. Let W_t be the set of
 positions at time t of the rays that have not hit a corner. The paper proves that for every epsilon > 0 the set W_t
