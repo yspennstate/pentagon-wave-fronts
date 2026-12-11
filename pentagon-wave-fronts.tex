@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Wave fronts from the center of the regular pentagon become dense}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider light emitted at time zero from the center of a regular pentagon with mirror walls, and let $W_t$ be the set
+of positions at time $t$ of the rays that have not hit a corner. We prove that for every $\varepsilon>0$ the set $W_t$
+is $\varepsilon$-dense in the pentagon for all sufficiently large $t$. This answers, for the center of the regular
+pentagon, a question of Kang and Knill, who conjectured density of wave fronts for all convex polygons and noted that
+already the regular pentagon was open. The proof works on the double pentagon, whose horizontal direction splits it
+into two cylinders with circumferences in the golden ratio. Rays of small slope that cross from one cylinder to the
+other can be steered to any point by choosing how often they wind around each cylinder.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Omega$ be a convex polygon and $p$ a point in its interior. For $t>0$ let $W_t(p)$ be the set of endpoints at
+time $t$ of the unit-speed billiard trajectories that start at $p$, reflect specularly at the interiors of the sides,
+and do not reach a vertex up to time $t$. Kang and Knill \cite[Definition~1 and Section~3.4]{KK} call the wave fronts
+$W_t(p)$ dense if for every $\varepsilon>0$ there is $\tau$ such that the $\varepsilon$-neighbourhood of $W_t(p)$
+covers $\Omega$ for every $t>\tau$. They prove density for the flat torus, and hence for the square billiard
+\cite{KK}, and conjecture that the wave fronts of every convex polygonal billiard become dense
+\cite[Conjecture~5]{KK}. They add that the equilateral triangle, the regular hexagon, the regular octagon and a
+right triangle can be shown to satisfy the density condition, but that ``we do not know what happens already for a
+regular pentagon'' \cite[Section~5.5]{KK}, and they suggest that the pentagon, whose unfolding is a Veech surface \cite{Ve},
+could be a case where the question is accessible \cite[Section~8.2]{KK}. The same question for smooth convex domains
+appears in a recent list of open problems on billiards, where even the round disk is listed as open \cite{AB}.
+
+Density of wave fronts asks for every large time, not for most times. For circles on translation surfaces, Chaika
+and Hubert proved that for almost every surface in the orbit of any given surface under linear deformations, the
+circles of radius $t$ about a point equidistribute for $t$ outside a set of zero density \cite[Theorem~1]{CH}. The
+regular pentagon is a single surface and is not covered by an almost-every statement, and the exceptional times are
+exactly what density of wave fronts does not allow. We prove density from the center of the regular pentagon.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be a regular pentagon with center $o$. For every $\varepsilon>0$ there is $T>0$ such that for every real
+$t\ge T$ and every $q\in P$ there is $w\in W_t(o)$ with $|q-w|<\varepsilon$.
+\end{theorem}
+
+By scaling we take the side length to be $1$. The proof uses the double pentagon $X$, the translation surface made
+from $P$ and its centrally symmetric copy $-P$ by gluing parallel sides \cite[Section~1]{FT}. Horizontal lines cut $X$
+into two cylinders of heights $h=\sin(2\pi/5)$ and $b=\sin(\pi/5)$ and circumferences $1+\phi$ and $\phi$, where
+$\phi=(1+\sqrt5)/2$ (Lemma~\ref{lem:cyl}). A straight ray of small positive slope from $o$ goes once up through the
+first cylinder, crosses into the second, and possibly crosses back into the first. Its endpoint height is set by the
+slope, and its horizontal position depends on how many times it winds around each cylinder. Since $\phi$ is
+irrational, these winding counts can place the endpoint at every horizontal position, and the only constraint, that
+the ray cross the seams away from the corners, can be met because the circumferences and the height of $o$ satisfy
+the identity \eqref{eq:arith}. Rays in $X$ fold to billiard rays in $P$, and since the center is fixed by every
+symmetry of $P$ the fold can be undone (Lemma~\ref{lem:fold}). This last step is the reason for the restriction to
+the center; see Section~\ref{sec:open}.
+
+\section{The two horizontal cylinders}\label{sec:cyl}
+
+Put $\phi=(1+\sqrt5)/2$, $h=\sin(2\pi/5)$, $b=\sin(\pi/5)$, $A=1+\phi$ and $B=\phi$. Place $P$ with vertices
+\[
+  (-\tfrac12,0),\quad(\tfrac12,0),\quad(\tfrac\phi2,h),\quad(0,h+b),\quad(-\tfrac\phi2,h),
+\]
+so that the bottom side is horizontal, the horizontal diagonal at height $h$ has length $\phi$, and the top vertex is
+at height $h+b$. Let $-P$ be the image of $P$ under $z\mapsto-z$, and let $X$ be the surface obtained from the
+disjoint union of $P$ and $-P$ by identifying each side of $P$ with the parallel side of $-P$ by a translation. If a
+side of $P$ has endpoints $p_1,p_2$, its partner in $-P$ has endpoints $-p_1,-p_2$, and the gluing translation is
+$z\mapsto z-p_1-p_2$. Write $(x,y)$ for points of $P$ and $(x',y')$ for points of $-P$.
+
+\begin{lemma}\label{lem:cyl}
+Let $C_A$ be the union of the parts of $P$ with $0<y<h$ and of $-P$ with $-h<y'<0$, and $C_B$ the union of the parts
+of $P$ with $h<y<h+b$ and of $-P$ with $-h-b<y'<-h$, each together with the open side segments of these parts that
+are glued to each other. The maps
+\[
+ \begin{aligned}
+ C_A:&\quad (x,y)\mapsto(x,\,y),\qquad &(x',y')&\mapsto(x'+A/2,\ y'+h),\\
+ C_B:&\quad (x,y)\mapsto(x,\,y-h),\qquad &(x',y')&\mapsto(x'+B/2,\ y'+h+b),
+ \end{aligned}
+\]
+followed by reduction of the first coordinate modulo $A$, respectively $B$, are isometries of $C_A$ onto
+$(\R/A\Z)\times(0,h)$ and of $C_B$ onto $(\R/B\Z)\times(0,b)$. Their complement in $X$ is a finite union of horizontal
+segments. The boundary of the cylinders is glued as follows.
+\begin{enumerate}
+\item A point of the top of $C_A$ with first coordinate $u\in(-B/2,B/2)$ is a point of the diagonal $y=h$ of $P$ and
+is the bottom point of $C_B$ with first coordinate $u$.
+\item A point of the top of $C_B$ with first coordinate $v\in(0,B)$ is a point of the diagonal $y'=-h$ of $-P$ and is
+the bottom point of $C_A$ with first coordinate $v+\delta$, where $\delta=(A-B)/2=1/2$.
+\end{enumerate}
+The endpoints of these open intervals are vertices of $P$ or $-P$.
+\end{lemma}
+
+\begin{proof}
+The right sides of $P$ in the lower band, from $(1/2,0)$ to $(\phi/2,h)$, and in the upper band, from $(\phi/2,h)$ to
+$(0,h+b)$, are glued by the translations $(x,y)\mapsto(x-A/2,\,y-h)$ and $(x,y)\mapsto(x-B/2,\,y-2h-b)$. The left
+sides are glued by the translations with the opposite horizontal components and the same vertical ones. Thus a
+horizontal segment at height $y\in(0,h)$ in $P$ leaving through the right side continues at height $y'=y-h$ in $-P$,
+and in the charts its first coordinate changes by $-A/2+A/2=0$. Leaving $-P$ through its right side it re-enters $P$
+with chart coordinate reduced by $A$, the same point of $\R/A\Z$. The width of $P$ at height $y\in(0,h)$ is $1+(\phi-1)y/h$, the width of $-P$
+at height $y-h$ is $1+(\phi-1)(h-y)/h$, these add up to $A$, and the two chart images are intervals of these lengths
+centered at $0$ and $A/2$, hence complementary in $\R/A\Z$. The same computation in the upper band gives widths $\phi(1-Y/b)$ and $\phi Y/b$ at chart height $Y$ and
+circumference $B$. Statements (1) and (2) follow by reading off the charts: in $C_A$ the top consists of the diagonal
+$y=h$ of $P$, with first coordinates in $(-B/2,B/2)$, and the top side $y'=0$ of $-P$, which is glued to the bottom
+side of $P$; the diagonal is the bottom of the upper band of $P$. In $C_B$ the top is the diagonal $y'=-h$ of $-P$
+with first coordinates $x'+B/2\in(0,B)$, and above it lies the lower band of $-P$, where the same point has first
+coordinate $x'+A/2=v+\delta$.
+\end{proof}
+
+The center of $P$ is $o=(0,a)$, where $a=h+b-R$ and $R=1/(2b)$ is the circumradius; $a$ is the apothem. Put
+\[
+  d=h-a=R-b,\qquad r=\frac bd .
+\]
+Since $2b^2=1-\cos(2\pi/5)$ and $\cos(2\pi/5)=(\sqrt5-1)/4$, we get $d=\cos(2\pi/5)/(2b)>0$ and
+\begin{equation}\label{eq:arith}
+  r=\frac{2b^2}{1-2b^2}=\sqrt5,\qquad (2+r)B-rA=2\phi-\sqrt5=1 .
+\end{equation}
+So $o$ lies in $C_A$ at chart height $a$, at distance $d$ below the top.
+
+\section{Folding}\label{sec:fold}
+
+The surface $X$ has one cone point, the common image of all vertices. A path in $X$ is called admissible if it is a
+straight segment that avoids the cone point and crosses the sides of $P$ and $-P$ transversally and finitely many
+times.
+
+\begin{lemma}\label{lem:fold}
+Let $\gamma$ be an admissible path of length $t$ in $X$ that starts at $o\in P$ and ends at a point $q$ in the interior
+of $P$. Then there is a billiard trajectory in $P$ from $o$ of length $t$ that avoids the vertices and ends at $q$.
+\end{lemma}
+
+\begin{proof}
+Let $s_1,\dots,s_N$ be the sides crossed by $\gamma$, in order, and $E_0=P,E_1,\dots,E_N\in\{P,-P\}$ the copies it
+passes through, so $E_N=P$. Develop $\gamma$ into the plane: put $D_0=P$, and let $D_k$ be the reflection of $D_{k-1}$
+in the line of the side through which $\gamma$ leaves it. The reflection of a regular pentagon in the line of one of
+its sides is its image under the half-turn about the midpoint of that side, because reflection in the perpendicular
+bisector of the side is a symmetry of the pentagon. The half-turn of a translate of $\pm P$ is a translate of $\mp P$
+sharing that side, which is how the gluings of $X$ place $E_k$ next to $E_{k-1}$. By induction there are translations
+$\tau_k$ with $D_k=\tau_k(E_k)$, compatible with the gluings, and $\gamma$ develops to a straight segment of length $t$
+through $D_0,\dots,D_N$ ending at $\tau_N(q)$. Let $f_0$ be the identity and $f_k=f_{k-1}\circ\rho_k$, where $\rho_k$
+is the reflection in the side line between $D_{k-1}$ and $D_k$; then $f_k$ maps $D_k$ onto $P$, and applying $f_k$ on
+$D_k$ folds the developed segment into a billiard trajectory $\beta$ in $P$ from $o$ of length $t$, which reflects at
+side interiors and avoids the vertices. It ends at $g(q)$, where $g=f_N\circ\tau_N$ is an isometry of $P$ onto itself,
+that is, a symmetry of $P$. Symmetries of $P$ fix $o$, so $g^{-1}\circ\beta$ is a billiard trajectory from $o$ of
+length $t$, avoiding the vertices, that ends at $q$.
+\end{proof}
+
+\section{Steering the endpoint}\label{sec:steer}
+
+For $z>0$ let $\gamma_z$ be the ray from $o$ in $X$ with direction $(\cos\theta,\sin\theta)$, where
+$\theta\in(0,\pi/2)$ and $\tan\theta=d/z$; it reaches the top of $C_A$ after horizontal displacement $z$. We use two
+elementary facts.
+
+\begin{lemma}\label{lem:net}
+Let $\alpha$ be irrational and $\eta>0$. There is $K$ such that for every real $s$ and every integer $N$ the points
+$s+j\alpha$, $N\le j<N+K$, are $\eta$-dense in $\R/\Z$.
+\end{lemma}
+
+\begin{proof}
+The points $j\alpha$, $j\ge0$, are dense in $\R/\Z$, so by compactness the first $K$ of them are $\eta$-dense for some
+$K$. A rotation of the circle carries this set to the given one.
+\end{proof}
+
+\begin{lemma}\label{lem:asym}
+Let $D>0$ and $c\ge0$. If $|z-dt/D|\le c$, then $|t\sin\theta-D|\le C/t$ and $|t\cos\theta-t|\le C/t$ for $t\ge t_0$,
+where $C$ and $t_0$ depend only on $d,D,c$.
+\end{lemma}
+
+\begin{proof}
+Here $t\sin\theta=td/\sqrt{z^2+d^2}$ and $t\cos\theta=tz/\sqrt{z^2+d^2}$, and $z=dt/D+O(1)$; expand.
+\end{proof}
+
+\begin{proposition}\label{prop:steer}
+Let $(\xi_*,Y_*)$ be a point of $C_A$ or of $C_B$, in chart coordinates, and $\eta>0$. For all sufficiently large $t$
+there is $z$ such that $\gamma_z$, run for time $t$, is admissible and ends within distance $\eta$ of $(\xi_*,Y_*)$.
+\end{proposition}
+
+\begin{proof}
+Shrinking $\eta$, we may assume that the $2\eta$-neighbourhood of $Y_*$ lies in $(0,b)$, respectively $(0,h)$.
+
+\emph{Targets in $C_B$.} Put $D=d+Y_*$. By Lemma~\ref{lem:net} with $\alpha=-A/B=-\phi$, tolerance $\eta/(2B)$ and
+$s=t/B$, there is $K$, independent of $t$, and an integer $n$ with $dt/(AD)\le n<dt/(AD)+K$ such that $t-nA$ is within $\eta/2$ of $\xi_*$ modulo
+$B$. Take $z=nA$. The ray rises by $d$ while moving horizontally by $nA\equiv0$ modulo $A$, so it
+meets the top of $C_A$ at first coordinate $0\in(-B/2,B/2)$ and enters $C_B$ by Lemma~\ref{lem:cyl}(1). Until it
+reaches the top of $C_B$ its position at time $t$ in the chart of $C_B$ is
+\[
+ \bigl(t\cos\theta-nA \bmod B,\ t\sin\theta-d\bigr).
+\]
+Since $|z-dt/D|\le KA$, Lemma~\ref{lem:asym} gives $|t\sin\theta-d-Y_*|<\eta/2$ and $|t\cos\theta-t|<\eta/2$ for large
+$t$. The height then lies in $(0,b)$, so the ray has not reached the top of $C_B$, and the endpoint is within $\eta$ of
+the target.
+
+\emph{Targets in $C_A$.} Put $D=d+b+Y_*$. By Lemma~\ref{lem:net} with $\alpha=-B/A$, tolerance $\eta/(2A)$ and
+$s=(t+\delta)/A$, there is $K$, independent of $t$, and an integer $m$ with $rdt/(BD)\le m<rdt/(BD)+K$ such that $t-mB+\delta$ is within $\eta/2$ of $\xi_*$ modulo $A$.
+We look for $z=nA+u$ with $n\in\Z$ and
+\begin{equation}\label{eq:seams}
+ -\tfrac B2<u<\tfrac B2,\qquad mB<u+rz<(m+1)B .
+\end{equation}
+Since $u+rz=rnA+(1+r)u$, the two conditions on $u$ define open intervals that overlap exactly when
+\[
+ \frac{mB-(1+r)B/2}{rA}<n<\frac{(m+1)B+(1+r)B/2}{rA}.
+\]
+This range of $n$ has length $(2+r)B/(rA)=1+1/(rA)>1$ by \eqref{eq:arith}, so it contains an integer $n$; choose
+$u$ in the overlap. By Lemma~\ref{lem:cyl}(1) the ray enters $C_B$ at first coordinate $u$. In $C_B$ it rises by $b$
+while moving horizontally by $rz$, so it meets the top at first coordinate $v=u+rz-mB\in(0,B)$ and by
+Lemma~\ref{lem:cyl}(2) re-enters $C_A$ at first coordinate $v+\delta$. Until it reaches the top of $C_A$ again its
+position at time $t$ in the chart of $C_A$ is
+\[
+ \bigl(t\cos\theta-nA-mB+\delta \bmod A,\ t\sin\theta-d-b\bigr),
+\]
+and $nA\equiv0$ modulo $A$. From $|rz-mB|=|v-u|<3B/2$ and the choice of $m$ we get $|z-dt/D|\le KB/r+3B/(2r)$, so
+Lemma~\ref{lem:asym} applies as before.
+
+\emph{Admissibility.} Inside the open cylinders there is no cone point, and the two crossings happen at interior
+points of the diagonals by Lemma~\ref{lem:cyl}. In the universal cover $\R\times(0,h)$ or $\R\times(0,b)$ of a
+cylinder the sides of $P$ and $-P$ lift to segments repeated with period $A$ or $B$, and the ray covers a bounded
+horizontal distance, so it meets finitely many lifts. The sides have directions $0$, $\pm\pi/5$ and $\pm2\pi/5$, and
+for large $t$ the angle $\theta$ is smaller than $\pi/5$; so every crossing is transversal and happens once per
+lift.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $U$ be the set of interior points of $P$ not on the diagonal $y=h$. Each point of $U$ lies in $C_A$ or $C_B$, and
+the chart of Lemma~\ref{lem:cyl} is an isometry on a small disk about it contained in $U$. By
+Proposition~\ref{prop:steer} and Lemma~\ref{lem:fold}, for every $q_*\in U$ and every small $\eta>0$ there is $T$ such
+that $W_t(o)$ meets the disk of radius $\eta$ about $q_*$ for every $t\ge T$.
+
+Let $\varepsilon>0$. Since $U$ is dense in $P$ and $P$ is compact, there are $q_1,\dots,q_k\in U$ such that every point
+of $P$ is within $\varepsilon/2$ of some $q_i$. Take $\eta<\varepsilon/2$ small enough for every $q_i$, and $T$ the
+largest of the corresponding thresholds. For $t\ge T$ and $q\in P$ choose $q_i$ with $|q-q_i|<\varepsilon/2$ and
+$w\in W_t(o)$ with $|w-q_i|<\eta$; then $|q-w|<\varepsilon$. \qed
+
+\begin{remark}
+The construction was checked numerically by following billiard trajectories in the pentagon directly, with
+reflections computed from the side normals of a pentagon built from its circumcircle, independently of the cylinder
+charts. The targets were $24$ random points in each cylinder at each of the times $t=128.125$, $512.375$, $2048.625$
+and $4096.875$. The endpoint of the reflected trajectory agrees with the endpoint predicted by the charts and
+Lemma~\ref{lem:fold} up to a symmetry of $P$, with largest discrepancy $1.1\times10^{-9}$ after up to $4345$
+reflections. Both seam conditions \eqref{eq:seams} hold for the $1001$ consecutive values $-500\le m\le500$. The script
+\texttt{check\_wavefront.py} is distributed with the source files.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Do the wave fronts $W_t(p)$ become dense for every interior point $p$ of the regular pentagon? For a starting point in $C_A$ at distance $d'$ below the top, the steering of
+Section~\ref{sec:steer} goes through with $r=b/d'$, and the range of admissible $n$ has length greater than $1$
+exactly when $r<2\phi$, that is $d'>b/(2\phi)\approx0.18$. The half-turn $z\mapsto-z$ of $X$ maps each cylinder to itself and exchanges
+upward and downward rays, and $\max(d',h-d')\ge h/2>b/(2\phi)$, so every starting point in $C_A$ satisfies this in one
+of the two vertical directions. The step that fails is
+Lemma~\ref{lem:fold}: the fold returns the endpoint only up to an unknown symmetry $g$ of $P$, and only the center is
+fixed by all of them. For other starting points the argument would have to run on the unfolding of $P$ by its full
+symmetry group, a cover of $X$ of degree $5$, and the winding counts would have to choose the sheet as well as the
+position.
+
+\item Does the argument extend to the other regular polygons and to other Veech polygons? It needs a direction in
+which the unfolding splits into cylinders whose circumferences are not all commensurable, a chain of two seam crossings
+whose range of admissible winding counts has length greater than $1$ as in \eqref{eq:seams}, and a starting point fixed by the
+symmetries used in folding. For the regular $n$-gon with $n\ge7$ there are more cylinders and more seams per passage,
+and the condition on the seams has to be checked for each chain.
+
+\item How fast does the threshold grow? The proof gives a finite $T(\varepsilon)$ through compactness in
+Lemma~\ref{lem:net}. With the continued fraction of $\phi$, a block of $K\approx C/\eta$ consecutive winding counts is
+an $\eta$-net, which suggests $T(\varepsilon)$ of order $\varepsilon^{-2}$; the uniform error terms of
+Lemma~\ref{lem:asym} and the choice of the net in Section~\ref{sec:steer} have to be made explicit to prove such a bound, and it is
+not known whether the order is sharp.
+
+\item Do the wave fronts equidistribute, in the sense that the angular measure on the directions from $o$, pushed
+forward to $P$ at time $t$, tends to the normalized area for every large $t$? The construction finds one direction
+reaching each target and says nothing about the proportion of directions. Chaika and Hubert show that circles about a point
+equidistribute along a set of times of density one for almost every surface in each orbit of the linear deformations
+\cite[Theorem~1]{CH}; this says nothing about the double pentagon itself, and nothing about every large time.
+
+\item Is Conjecture~5 of \cite{KK} true for convex polygons with irrational angles? There is no translation surface,
+no cylinder decomposition and no finite group of symmetries, so neither the steering nor the folding step has an
+analogue. For smooth convex tables the problem is open already for the disk \cite{AB}.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{check\_wavefront.py} (Python, standard library only) and its output are distributed with the source
+files at \url{https://github.com/yspennstate/pentagon-wave-fronts}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits programme (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{AB}
+B.~Albach, J.-F.~Barraud, M.~Bialy, J.~Bimmermann, M.~Damian, U.~Hryniewicz, V.~Humili\`ere, B.~Khesin, A.~Moreno,
+A.~Oancea, O.~Paris-Romaskevich, A.~Sorrentino and S.~Tabachnikov, Open problems in billiards and quantitative
+symplectic geometry, arXiv:2602.12896 (2026).
+
+\bibitem{CH}
+J.~Chaika and P.~Hubert, Circle averages and disjointness in typical translation surfaces on every Teichm\"uller disc,
+Bull. Lond. Math. Soc. 49 (2017), 755--769.
+
+\bibitem{FT}
+D.~Fuchs and S.~Tabachnikov, Periodic trajectories in the regular pentagon, II, Mosc. Math. J. 13 (2013), 19--32.
+
+\bibitem{KK}
+E.~Kang and O.~Knill, Density of wave fronts, Math. Intelligencer 48 (2026), no.~4, 308--313; arXiv:2501.14611v4.
+
+\bibitem{Ve}
+W.~A.~Veech, Teichm\"uller curves in moduli space, Eisenstein series and an application to triangular billiards,
+Invent. Math. 97 (1989), 553--583.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem,
+the pentagon case of Conjecture~5 of Kang and Knill \cite{KK}, was taken from the project's list of open problems. An
+OpenAI Codex session (model gpt-6.2-sol) found the proof, using the cylinder decomposition of the double pentagon and
+the winding counts, and wrote the numerical check \texttt{check\_wavefront.py}. A second Codex session of the same
+model, without access to the first one's reasoning, audited the proof and gave a second construction of the winding
+step. Claude Opus 5.5 (Anthropic) checked the proof and the cited statements of \cite{KK}, \cite{AB} and \cite{CH}
+against the sources, reran the numerical check, wrote the present text, with the folding argument stated as
+Lemma~\ref{lem:fold}, and wrote the open problems. No proof assistant was used. The setting and the question are due to
+Kang and Knill \cite{KK}, and the double pentagon to the classical unfolding of rational billiards as used by Fuchs and
+Tabachnikov \cite{FT}. The human author directed and authorized the final release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\end{document}

@@ -1,0 +1,14 @@
+seed=21021; samples per time per cylinder=24; times=[128.125, 512.375, 2048.625, 4096.875]; winding half-window=8
+first vertex radius: 0.850650808352; direct, side-at-time, and three vertex tests passed
+n=1: B time 5.572965729, 6 reflections, error 3.985e-15
+n=1: A time 13.274614949, 13 reflections, error 1.781e-14
+finite-time height guard: n=15, t=128.125 gives B-height 0.594747319819 > 0.587785252292
+both strict seam inequalities passed for 1001 consecutive m from -500 to 500
+t=128.125 cylinder=A: max reflections 137; max folded error 1.011e-12; phase error 1.169e-01; height error 3.550e-01
+t=128.125 cylinder=B: max reflections 139; max folded error 1.201e-12; phase error 1.175e-01; height error 2.247e-01
+t=512.375 cylinder=A: max reflections 519; max folded error 1.647e-11; phase error 9.964e-02; height error 1.181e-01
+t=512.375 cylinder=B: max reflections 557; max folded error 1.822e-11; phase error 5.056e-02; height error 1.023e-01
+t=2048.625 cylinder=A: max reflections 2074; max folded error 2.468e-10; phase error 1.034e-01; height error 1.658e-02
+t=2048.625 cylinder=B: max reflections 2190; max folded error 2.861e-10; phase error 6.861e-02; height error 2.191e-02
+t=4096.875 cylinder=A: max reflections 4161; max folded error 9.814e-10; phase error 1.036e-01; height error 1.114e-02
+t=4096.875 cylinder=B: max reflections 4345; max folded error 1.134e-09; phase error 6.868e-02; height error 6.692e-03
