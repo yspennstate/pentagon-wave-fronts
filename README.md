@@ -6,14 +6,13 @@ Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25091275
 
-Light is emitted at time zero from the center of a regular pentagon with mirror walls. Let W_t be the set of
-positions at time t of the rays that have not hit a corner. The paper proves that for every epsilon > 0 the set W_t
-is epsilon-dense in the pentagon for all sufficiently large t. This is the case of the regular pentagon, from its
-center, of the conjecture of Kang and Knill (Density of wave fronts, Math. Intelligencer 48 (2026); arXiv:2501.14611)
-that wave fronts in every convex polygon become dense.
-
-The proof uses the two horizontal cylinders of the double pentagon, whose circumferences are in the golden ratio, and
-steers rays of small slope by the number of times they wind around each cylinder.
+Consider light emitted at time zero from the center of a regular pentagon with mirror walls, and let W_t be the set
+of positions at time t of the rays that have not hit a corner. We prove that for every ε > 0 the set W_t is ε-dense
+in the pentagon for all sufficiently large t. This answers, for the center of the regular pentagon, a question of Kang
+and Knill, who conjectured density of wave fronts for all convex polygons and noted that already the regular pentagon
+was open. The proof works on the double pentagon, whose horizontal direction splits it into two cylinders with
+circumferences in the golden ratio. Rays of small slope that cross from one cylinder to the other can be steered to
+any point by choosing how often they wind around each cylinder.
 
 ## Files
 
