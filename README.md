@@ -6,6 +6,8 @@ Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25091275
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25157741
+
 Consider light emitted at time zero from the center of a regular pentagon with mirror walls, and let W_t be the set
 of positions at time t of the rays that have not hit a corner. We prove that for every ε > 0 the set W_t is ε-dense
 in the pentagon for all sufficiently large t. This answers, for the center of the regular pentagon, a question of Kang
