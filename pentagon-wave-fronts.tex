@@ -49,7 +49,11 @@ Density of wave fronts asks for every large time, not for most times. For circle
 and Hubert proved that for almost every surface in the orbit of any given surface under linear deformations, the
 circles of radius $t$ about a point equidistribute for $t$ outside a set of zero density \cite[Theorem~1]{CH}. The
 regular pentagon is a single surface and is not covered by an almost-every statement, and the exceptional times are
-exactly what density of wave fronts does not allow. We prove density from the center of the regular pentagon.
+exactly what density of wave fronts does not allow. A related question asks which pairs of points of a translation
+surface are joined by a straight segment; Lelièvre, Monteil and Weiss proved that every point illuminates all but
+finitely many points \cite{LMW}. For the regular pentagon the periodic directions and their combinatorics were studied
+by Davis, Fuchs and Tabachnikov \cite{DFT} and by Fuchs and Tabachnikov \cite{FT}. We prove density from the center of
+the regular pentagon.
 
 \begin{theorem}\label{thm:main}
 Let $P$ be a regular pentagon with center $o$. For every $\varepsilon>0$ there is $T>0$ such that for every real
@@ -315,6 +319,11 @@ symplectic geometry, arXiv:2602.12896 (2026).
 J.~Chaika and P.~Hubert, Circle averages and disjointness in typical translation surfaces on every Teichm\"uller disc,
 Bull. Lond. Math. Soc. 49 (2017), 755--769.
 
+\bibitem{DFT} D.~Davis, D.~Fuchs and S.~Tabachnikov, Periodic trajectories in the regular pentagon, Mosc. Math. J.
+11 (2011); arXiv:1102.1005.
+
+\bibitem{LMW} S.~Leli\`evre, T.~Monteil and B.~Weiss, Everything is illuminated, Geom. Topol. 20 (2016), 1737--1762.
+
 \bibitem{FT}
 D.~Fuchs and S.~Tabachnikov, Periodic trajectories in the regular pentagon, II, Mosc. Math. J. 13 (2013), 19--32.
 
@@ -344,16 +353,20 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem,
-the pentagon case of Conjecture~5 of Kang and Knill \cite{KK}, was taken from the project's list of open problems. An
-OpenAI Codex session (model gpt-6.2-sol) found the proof, using the cylinder decomposition of the double pentagon and
-the winding counts, and wrote the numerical check \texttt{check\_wavefront.py}. A second Codex session of the same
-model, without access to the first one's reasoning, audited the proof and gave a second construction of the winding
-step. Claude Opus 5.5 (Anthropic) checked the proof and the cited statements of \cite{KK}, \cite{AB} and \cite{CH}
-against the sources, reran the numerical check, wrote the present text, with the folding argument stated as
-Lemma~\ref{lem:fold}, and wrote the open problems. No proof assistant was used. The setting and the question are due to
-Kang and Knill \cite{KK}, and the double pentagon to the classical unfolding of rational billiards as used by Fuchs and
-Tabachnikov \cite{FT}. The human author directed and authorized the final release of this paper, stands behind every
-mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. The setting and the question, the
+pentagon case of Conjecture~5, are due to Kang and Knill \cite{KK}; the double pentagon is the classical unfolding of
+rational billiards as used by Davis, Fuchs and Tabachnikov \cite{DFT,FT}, and the Veech property of the pentagon is due
+to Veech \cite{Ve}. Results known before this work are those cited; Theorem~\ref{thm:main} is new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex
+agent produced the proof, using the cylinder decomposition of the double pentagon and the winding counts, and wrote
+the numerical check \texttt{check\_wavefront.py}. A second Codex agent, without access to the first one's reasoning,
+audited the proof and gave a second construction of the winding step. A Claude Opus 5.5 agent checked the proof and
+the cited statements of \cite{KK}, \cite{AB} and \cite{CH} against the sources, reran the numerical check, wrote the
+present text, with the folding argument stated as Lemma~\ref{lem:fold}, and wrote the open problems. No proof
+assistant was used. The author directed and authorized the release of this paper, stands behind every mathematical
+claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \end{document}
