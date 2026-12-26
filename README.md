@@ -18,7 +18,7 @@ any point by choosing how often they wind around each cylinder.
 
 ## Files
 
-- `pentagon-wave-fronts.tex`, `pentagon-wave-fronts.pdf`: the paper.
+- `pentagon-wave-fronts.tex`, [`pentagon-wave-fronts.pdf`](pentagon-wave-fronts.pdf): the paper.
 - `check_wavefront.py`: follows billiard trajectories in the pentagon directly and compares their endpoints with the
   cylinder construction. Run
   `python check_wavefront.py --seed 21021 --samples 24 --times 128.125 512.375 2048.625 4096.875 --window 8`;
